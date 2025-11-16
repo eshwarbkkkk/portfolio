@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eshwar BK — Portfolio</title>
+  <meta name="description" content="Eshwar BK — Java Full Stack Developer" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#2563eb;
+      --bg:#0f172a;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,var(--bg),#071029); color:#e6eef8}
+    a{color:var(--accent);text-decoration:none}
+
+    /* Layout */
+    .container{max-width:1000px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav ul{display:flex;gap:18px;margin:0;padding:0;list-style:none}
+    nav a{font-weight:600;font-size:14px;color:#cfe6ff}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:48px 0}
+    .intro h1{font-size:32px;margin:0 0 8px}
+    .intro p.lead{margin:0 0 18px;color:var(--muted)}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;color:white;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+    .profile-img{width:100%;height:300px;border-radius:10px;background:linear-gradient(180deg,#0b1220,#091021);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+    /* Sections */
+    section{padding:44px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    h2.section-title{margin:0 0 18px;font-size:20px}
+    p.muted{color:var(--muted);margin:0 0 18px}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:var(--glass);padding:8px 12px;border-radius:999px;font-weight:600;color:#d6e8ff}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0 0 8px}
+    .project p{margin:0 0 12px;color:var(--muted);font-size:14px}
+    .project a{font-size:13px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form input,.form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .form textarea{min-height:120px}
+
+    footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .profile-img{height:220px}
+      .contact-grid{grid-template-columns:1fr}
+    }
+
+    /* Smooth scroll helper */
+    html{scroll-behavior:smooth}
+
+    /* Hover animations */
+    .card:hover, .project:hover, .skill:hover {
+      transform: translateY(-5px);
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(37,99,235,0.25);
+      border-color: rgba(37,99,235,0.3);
+    }
+
+    body:hover {
+      transition: background 0.4s ease;
+      background: linear-gradient(180deg,#0f172a,#0a1436);
+    }
+
+  .skill-icon{width:20px;height:20px;margin-right:8px;vertical-align:middle}
+    .skill{display:flex;align-items:center;gap:6px;cursor:pointer;transition:0.3s ease;position:relative;overflow:hidden}
+
+    /* Magical hover animation */
+    .skill:hover{
+      transform:translateY(-6px) scale(1.05);
+      box-shadow:0 0 18px rgba(37,99,235,0.45);
+      background:linear-gradient(135deg,rgba(37,99,235,0.25),rgba(124,58,237,0.25));
+    }
+
+    /* Sparkle effect */
+    .skill::after{
+      content:"";
+      position:absolute;
+      top:-40%; left:-40%;
+      width:180%; height:180%;
+      background:radial-gradient(circle,rgba(255,255,255,0.18),transparent 60%);
+      transform:scale(0);
+      transition:0.4s ease;
+      opacity:0;
+    }
+    .skill:hover::after{
+      transform:scale(1);
+      opacity:1;
+      animation:sparkle 1.2s infinite linear;
+    }
+
+    @keyframes sparkle{
+      0%{transform:scale(1) rotate(0deg)}
+      100%{transform:scale(1) rotate(360deg)}
+    }
+
+.project-icon{width:40px;margin-bottom:10px;opacity:0.9}
+    .badge{display:inline-block;padding:4px 10px;border-radius:8px;font-size:12px;margin-bottom:8px;font-weight:700}
+    .in-progress{background:#2563eb33;color:#60a5fa}
+    .prototype{background:#9333ea33;color:#c084fc}
+    .major{background:#16a34a33;color:#4ade80}
+
+    /* Hover animations */
+    .project{transition:0.35s ease;position:relative;overflow:hidden}
+    .project:hover{transform:translateY(-6px) scale(1.03) rotate(0.3deg);box-shadow:0 0 25px rgba(124,58,237,0.35)}
+
+    /* Scroll fade-up animation */
+    .fade-up{opacity:0;transform:translateY(40px);transition:0.8s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+
+  @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+    /* Neon glow hover */
+    .project:hover h3, .skill:hover {text-shadow:0 0 12px rgba(99,102,241,0.8)}
+
+    /* Floating animation */
+    .float{animation:float 3s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    /* Light Theme */
+    body.light{background:white;color:#1e293b}
+    body.light .card{background:#f1f5f9;color:#1e293b}
+    body.light .skill{background:#e2e8f0;color:#1e293b}
+    body.light .project{background:#f8fafc;color:#1e293b}
+    body.light a{color:#2563eb}
+  /* Cursor glow */
+    .cursor{position:fixed;left:0;top:0;width:24px;height:24px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;z-index:99999;transition:transform .12s ease, width .12s ease, height .12s ease}
+
+    /* Particle background canvas */
+    #particles{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+    /* Gradient animated border using pseudo-element */
+    .card::before, .project::before{
+      content:'';position:absolute;inset:0;border-radius:14px;padding:2px;background:linear-gradient(90deg,rgba(37,99,235,0.2),rgba(124,58,237,0.2));-webkit-mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);pointer-events:none;opacity:0;transition:0.5s}
+    .card:hover::before, .project:hover::before{opacity:1}
+
+    /* 3D tilt baseline */
+    .project{transform-style:preserve-3d;will-change:transform}
+
+    /* Smooth page transitions */
+    body{transition:background 0.4s ease,color 0.4s ease,opacity 0.4s ease}
+    body.fade-out{opacity:0}
+
+    /* Animated section dividers */
+    section{position:relative}
+    section::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;width:120px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#7c3aed);opacity:0.9;box-shadow:0 6px 18px rgba(124,58,237,0.12)}
+
+</style>
+</head>
+<body>
+
+  <!-- Loading Animation -->
+  <div id="loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0f172a;display:flex;align-items:center;justify-content:center;z-index:9999;">
+    <div class="spinner" style="width:60px;height:60px;border:6px solid #1e293b;border-top-color:#6366f1;border-radius:50%;animation:spin 1s linear infinite"></div>
+  </div>
+
+  <!-- Theme Switch Button -->
+  <button id="themeToggle" style="position:fixed;right:20px;bottom:20px;padding:10px 14px;background:#2563eb;color:white;border:none;border-radius:50px;font-weight:700;cursor:pointer;z-index:9000">Toggle Theme</button>
+
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>
+          <div style="font-weight:700">Eshwar</div>
+          <div style="font-size:12px;color:var(--muted)">Java · Spring Boot · Full Stack</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="intro">
+        <h1>Hi, I’m <span style="color:var(--accent)">Eshwar</span>.</h1>
+        <p class="lead">I’m a Java Full Stack Developer building scalable backend systems and clean frontends. I enjoy solving real-world problems and learning new technologies.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See Projects</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+
+        <div style="margin-top:28px">
+          <h3 style="margin:0 0 8px">Quick Info</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;color:var(--muted)">
+            <div>📍 India</div>
+            <div>📧 <a href="mailto:eshwarbk8@gmail.com">eshwarbk8@gmail.com</a></div>
+            <div>💼 Java · Spring Boot · SQL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="profile-img" style="width:120px;height:120px;overflow:hidden;border-radius:10px;display:block;margin:0">
+  <img src="images/profile.jpg" alt="eshwar" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block">
+</div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">
+           <div style="font-weight:700">Resume</div>
+            <div style="font-size:13px;color:var(--muted)"><a href="resume/Eshwar_resumek21.pdf" download style="color:var(--accent);font-weight:700">Download PDF</a></div>
+         
+          <div>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="muted">I am a B.E. Graduated and developer with experience building full-stack applications using Java, Spring Boot, and modern front-end technologies. I focus on writing clean, maintainable code and building projects that solve real problems.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start">
+        <div class="card">
+          <h3 style="margin-top:0">Background</h3>
+          <p style="color:var(--muted);margin:0">Worked on projects involving Business-Management, community-alert-system, and web applications. Comfortable with both backend services and frontend UI/UX for responsive apps.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Education</h3>
+          <p style="color:var(--muted);margin:0">B.E. / B.Tech — Graduated</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="muted">Technologies I use frequently.</p>
+      <div class="skills">
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" class="skill-icon"> Java</div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" class="skill-icon"> Spring Boot</div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="skill-icon"> SQL</div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="skill-icon"> HTML</div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="skill-icon"> CSS</div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="skill-icon"> JavaScript</div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="skill-icon"> Git</div>
+      <!-- </div>
+        <div class="skill"><img src="icons/advancedjava.png" class="skill-icon"> Advanced Java</div>
+        <div class="skill"><img src="icons/spring.png" class="skill-icon"> Spring Boot</div>
+        <div class="skill"><img src="icons/mysql.png" class="skill-icon"> MySQL / PostgreSQL</div>
+        <div class="skill"><img src="icons/html.png" class="skill-icon"> HTML & CSS</div>
+        <div class="skill"><img src="icons/js.png" class="skill-icon"> JavaScript</div>
+        <div class="skill"><img src="icons/angular.png" class="skill-icon"> AngularJS</div>
+        <div class="skill"><img src="icons/git.png" class="skill-icon"> Git & GitHub</div>
+        <div class="skill"><img src="icons/opencv.png" class="skill-icon"> OpenCV / MediaPipe</div>
+      </div> -->
+        <!-- <div class="skill">Advanced Java</div>
+        <div class="skill">Spring Boot</div>
+        <div class="skill">MySQL / PostgreSQL</div>
+        <div class="skill">HTML & CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">AngularJS</div>
+        <div class="skill">Git & GitHub</div>
+        <div class="skill">OpenCV / MediaPipe</div> -->
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="muted">A selection of projects I've built — click to view source or demo.</p>
+
+      <div class="projects-grid">
+        <article class="project fade-up">
+          <div class="badge in-progress">In Progress</div>
+          <img src="https://cdn-icons-png.flaticon.com/512/9068/9068675.png" class="project-icon">
+          <h3>Business-Management SaaS Application</h3>
+          <p>A SaaS platform for managing business operations, clients, invoices, and employees. Built with Java + Spring Boot.</p>
+          <a href="https://github.com/eshwarbkkkk/business-management" target="_blank">GitHub</a>
+        </article>
+
+        <article class="project fade-up">
+          <div class="badge prototype">Prototype</div>
+          <img src="https://cdn-icons-png.flaticon.com/512/902/902534.png" class="project-icon">
+          <h3>Community Alert System</h3>
+          <p>A real-time platform to report emergencies, hazards, or incidents instantly within a community.</p>
+          <a href="https://github.com/eshwarbkkkk/community-alert-system" target="_blank">GitHub</a>
+        </article>
+
+        <article class="project fade-up">
+          <div class="badge major">Major Project</div>
+          <img src="https://cdn-icons-png.flaticon.com/512/2966/2966481.png" class="project-icon">
+          <h3>Personalized Disease Diagnosis & Health Guidance App</h3>
+          <p>AI-driven system for predicting diseases based on symptoms with guidance, medication suggestions, and lifestyle tips.</p>
+          <a href="https://github.com/eshwarbkkkk/personalized-disease-diagnosis-health-guidance" target="_blank">GitHub</a>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <a class="btn" href="https://github.com/eshwarbkkkk" target="_blank">View More Projects →</a>
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="muted">Want to work together or have a question? Send me a message.</p>
+
+      <div class="contact-grid">
+        <div class="card form">
+          <form action="mailto:eshwarbk8@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email" required style="margin-top:8px">
+            <textarea name="message" placeholder="Your message" style="margin-top:8px" required></textarea>
+            <div style="margin-top:10px;text-align:right">
+              <button type="submit" class="btn">Send</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Get in touch</h3>
+          <p style="color:var(--muted);margin:0 0 12px">Email: <a href="mailto:eshwarbk8@gmail.com">eshwarbk8@gmail.com</a></p>
+          <p style="color:var(--muted);margin:0 0 12px">GitHub: <a href="https://github.com/eshwarbkkkk" target="_blank">github.com/eshwarbkkkk</a></p>
+          <p style="color:var(--muted);margin:0 0 12px">LinkedIn: <a href="https://www.linkedin.com/in/eshwar-91286b292/" target="_blank">linkedin.com/in/eshwar-91286b292</a></p>
+
+          <div style="margin-top:12px">
+            <a class="btn" href="#projects">View projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Eshwar BK — Built with ❤️ • <a href="#">Privacy</a>
+    </footer>
+
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth collapse for mobile nav (simple)
+    // highlight active section in nav
+    const sections = [...document.querySelectorAll('section')];
+    const navLinks = [...document.querySelectorAll('nav a')];
+
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY + 120;
+      let idx = sections.length - 1;
+      for(let i=0;i<sections.length;i++){
+        if(sections[i].offsetTop <= y){ idx = i }
+      }
+      navLinks.forEach(a=>a.style.opacity = 0.6);
+      const active = navLinks[idx]; if(active) active.style.opacity = 1;
+    });
+    // Scroll animation for fade-up
+    const fadeElements = document.querySelectorAll('.fade-up');
+    function revealOnScroll() {
+      fadeElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+    // Loader hide
+    window.addEventListener('load',()=>{
+      const loader=document.getElementById('loader');
+      setTimeout(()=>{loader.style.opacity='0';loader.style.transition='0.6s';setTimeout(()=>loader.remove(),600)},500);
+    });
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click',()=>{
+      document.body.classList.toggle('light');
+    });
+
+    // Cursor glow element
+    const cursor = document.createElement('div'); cursor.className='cursor'; document.body.appendChild(cursor);
+    window.addEventListener('mousemove', e=>{
+      cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    });
+    window.addEventListener('mousedown', ()=>{cursor.style.transform='translate(-50%,-50%) scale(0.7)'});
+    window.addEventListener('mouseup', ()=>{cursor.style.transform='translate(-50%,-50%) scale(1)'});
+
+    // Particles background (simple)
+    const canvas = document.createElement('canvas'); canvas.id='particles'; document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d'); let w, h, particles = [];
+    function resize(){w=canvas.width=innerWidth; h=canvas.height=innerHeight}
+    window.addEventListener('resize', resize); resize();
+    function createParticles(){particles=[]; for(let i=0;i<80;i++){particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+0.6,dx:(Math.random()-0.5)*0.6,dy:(Math.random()-0.5)*0.6})}}
+    createParticles();
+    function draw(){ctx.clearRect(0,0,w,h); for(const p of particles){ctx.beginPath();ctx.fillStyle='rgba(124,58,237,0.12)'; ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); p.x+=p.dx; p.y+=p.dy; if(p.x<0)p.x=w; if(p.x>w)p.x=0; if(p.y<0)p.y=h; if(p.y>h)p.y=0;} requestAnimationFrame(draw)}
+    draw();
+
+    // 3D tilt on hover for projects
+    document.querySelectorAll('.project').forEach(card=>{
+      card.addEventListener('mousemove', e=>{
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+        const cx = rect.width/2; const cy = rect.height/2;
+        const dx = (x - cx)/(rect.width/2); const dy = (y - cy)/(rect.height/2);
+        card.style.transform = `perspective(900px) rotateX(${(-dy*6).toFixed(2)}deg) rotateY(${(dx*6).toFixed(2)}deg) translateZ(6px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{card.style.transform='translateY(0) rotateX(0) rotateY(0)';});
+    });
+
+    // Smooth page transitions (simple)
+    document.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href'); if(href && href.startsWith('#')) return; document.body.classList.add('fade-out'); setTimeout(()=>{window.location = href},300); e.preventDefault();
+      })
+    });
+
+  </script>
+
+</body>
+</html>
